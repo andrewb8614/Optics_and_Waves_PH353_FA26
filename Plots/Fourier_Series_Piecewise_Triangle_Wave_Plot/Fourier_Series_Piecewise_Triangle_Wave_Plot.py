@@ -30,7 +30,7 @@ def fourier_series_approx(t_vals, N):
 
         arg = n * np.pi / 2
 
-        # Correct Fourier coefficient
+        # Fourier coefficient
         cn = (
             -np.sin(arg) / (n * np.pi)
             + 4 * (1 - np.cos(arg)) / (n**2 * np.pi**2)
@@ -65,7 +65,7 @@ ax.grid(True)
 
 # Make room at the bottom for the equations
 fig.subplots_adjust(bottom=0.25)
-# Original function (from image)
+# Original function
 orig_func_text = (
     r'Original Function: $f(t) = 1 - 4|t|/T,\ \ |t| < T/2$'
     '\n'

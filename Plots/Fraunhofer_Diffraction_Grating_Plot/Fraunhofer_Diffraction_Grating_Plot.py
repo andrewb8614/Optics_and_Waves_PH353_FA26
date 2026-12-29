@@ -10,7 +10,7 @@ hx = 5e-6  # column spacing (m) -> 5 um
 hy = 10e-6  # row spacing (m) -> 10 um
 N = 5  # number of columns
 
-# Corrected grid window: Let's span across several grating orders (~0.4 meters)
+# Plot window (~0.4 meters)
 span = 0.25  # meters (+/- 25 cm)
 x = np.linspace(-span, span, 1000)
 y = np.linspace(-span, span, 1000)
@@ -20,7 +20,7 @@ rho = np.sqrt(X**2 + Y**2)
 
 # Function to calculate intensity pattern for a given M
 def calculate_intensity(M):
-  # 1. Single Aperture Term (Airy Pattern Envelope)
+  # 1. Single Aperture Term (Airy Disk Envelope)
   arg = (2 * np.pi * a * rho) / (lam * f)
 
   with np.errstate(divide='ignore', invalid='ignore'):
@@ -53,7 +53,7 @@ fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 for idx, M in enumerate(M_values):
   I = calculate_intensity(M)
 
-  # Normalize intensity for visualization
+  # Normalize intensity
   max_val = np.max(I)
   I_norm = I / max_val if max_val > 0 else I
 

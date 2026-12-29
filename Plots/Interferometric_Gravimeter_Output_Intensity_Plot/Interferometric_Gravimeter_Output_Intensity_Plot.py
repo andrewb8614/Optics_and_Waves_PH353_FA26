@@ -1,17 +1,14 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Physical parameters
+# Parameters
 g = 9.8  # Acceleration due to gravity (m/s^2)
 lam = 632.8e-9  # HeNe laser wavelength (m)
 
 # Time array for the first millisecond (0 to 1 ms)
-# Using 50,000 points because t^2 causes the frequency to increase rapidly,
-# requiring high temporal resolution to avoid aliasing (resolution drop due to undersampling).
 t = np.linspace(0, 1e-3, 50000)
 
-# Normalized output intensity (I_out / I_0)
-# I_out = (I_0 / 2) * (1 + cos(2 * pi * g * t^2 / lambda))
+# Normalized output intensity (I_out / I_0), I_out = (I_0 / 2) * (1 + cos(2 * pi * g * t^2 / lambda))
 # Dividing by I_0 gives values ranging between 0 and 1:
 I_norm = 0.5 * (1 + np.cos((2 * np.pi * g * t**2) / lam))
 
